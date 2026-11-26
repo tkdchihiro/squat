@@ -52,6 +52,7 @@ svg{width:100%;height:auto;display:block}
 .qc.on{border:2px solid var(--quad);background:var(--card)}
 .qc .st{color:var(--quad);font-size:16px;letter-spacing:1px}
 .qc .lv{font-size:12px;color:var(--sub)}
+#lGrid .qc.on{border-color:var(--glute)}
 .quad ul{margin:8px 0 0;padding-left:1.2em;font-size:14px}
 .quad li{margin:4px 0}
 [hidden]{display:none!important}
@@ -109,7 +110,22 @@ svg{width:100%;height:auto;display:block}
     <li><b>足幅はほとんど効かない</b>：ナローでもワイドでも、太もも前の働きはほぼ同じという結果が多い。ワイドで増えるのは<b>お尻と内もも</b>。</li>
     <li><b>「ワイドで内側（膝の上の内側）に効く」は根拠が弱い</b>：つま先の向きや足幅で、太もも前の内側・外側を狙い分けるのは難しい。</li>
     <li><b>太もも前の真ん中の筋（大腿直筋）はスクワットでは育ちにくい</b>：股関節もまたぐ筋なので、しゃがむと上が縮み下が伸びて長さがあまり変わらないため。ここはレッグエクステンションなどで補う。</li>
-    <li><b>担ぎ方・足幅より効くもの</b>：膝をしっかり前に出す（すねを倒す）こと、かかとを少し上げる（台やかかとの高い靴）こと、ももが床と平行くらいまでしゃがむこと。なお、それより深くしても太もも前の伸びは大きくは変わらず、増えるのはお尻と内ももという結果がある。</li>
+    <li><b>担ぎ方・足幅より効くもの</b>：膝をしっかり前に出す（すねを倒す）こと、かかとを少し上げる（台やかかとの高い靴）こと、ももが床と平行くらいまでしゃがむこと。なお、それより深くしても太もも前の育ち方は大きくは変わらず、増えるのはお尻と内ももという結果がある。</li>
+  </ul>
+</div>
+
+<div class="quad">
+  <h3 style="color:var(--glute)">腰（腰の骨・背中の下側）への影響：担ぎ方 × 足幅</h3>
+  <div class="note">★が多いほど腰の負担が大きい目安（差がつくのは主に担ぎ方）。下の「前傾」は、いま選んでいる骨格で棒人間をいちばん下までしゃがませたときの上半身の倒れ方（アプリの計算）。マスを押すと切り替わる。</div>
+  <div class="qg" id="lGrid"></div>
+  <div class="res" id="lNow"></div>
+  <ul>
+    <li><b>腰の負担を決めるのは「上半身がどれだけ倒れるか」</b>：倒れるほど、バーの重さが腰から遠くにかかり、背中の下側の筋肉が強く踏んばる必要がある。腰の骨には、上から押される力に加えて、前へずらす力もかかる。</li>
+    <li><b>担ぎ方の差が大きい</b>：ローバーは上半身がはっきり倒れるので、腰の踏んばりが増える。さらにローバーは重い重さを持ちやすいので、腰が上から押される力そのものも大きくなりやすい。ハイバーは上半身が立つぶん、腰は楽で膝側に負担が移る。</li>
+    <li><b>足幅では上半身の倒れ方はほとんど変わらない</b>（研究でも、このアプリの計算でも同じ）。足幅で変わるのは「いちばん下で腰が丸まりやすいか」で、これは骨盤の形しだい。合う足幅だと詰まらずに深くしゃがめる（上の「足幅を変えて試す」）。</li>
+    <li><b>骨格の影響</b>：太ももが長い・胴が短い人は、どの組み合わせでも上半身が倒れやすく、腰の負担が増えやすい。上の「骨格」を切り替えると前傾の数字が変わる。</li>
+    <li><b>倒れ方より大事なのは「腰を丸めないこと」</b>：前傾が深くても、背中をまっすぐ保てていれば腰の骨は守られる。危ないのは、重さを持ったまま腰が丸まること（特にいちばん下）。足首・股関節が硬い人ほど、深くしゃがんだときに起きやすい。</li>
+    <li><b>腰を守るコツ</b>：しゃがむ前に息を吸っておなかを固める／腰が丸まる手前の深さで止める／足首が硬いならかかとを少し上げる／腰が気になる時期はハイバー寄りにする。</li>
   </ul>
 </div>
 
@@ -347,6 +363,31 @@ document.getElementById('qGrid').addEventListener('click',e=>{
   const c=e.target.closest('.qc'); if(!c)return;
   setSeg('bar',c.dataset.b); setSeg('stance',c.dataset.s); cards(); update();
 });
+const LUMB={
+ 'high-narrow':[2,'腰は楽なほう','上半身が立つので腰は比較的楽。足首や股関節が硬いと、いちばん下で腰が丸まりやすい。かかとを少し上げるか、浅めで止める。'],
+ 'high-wide':[2,'腰は楽なほう','上半身が立つので腰は比較的楽。骨盤の形が合う人は、ナローより「いちばん下で腰が丸まる」のが起きにくい。腰が気になる時期の候補。'],
+ 'low-narrow':[4,'腰の負担は大きい','上半身が深く倒れ、腰の踏んばりが大きい。脚を閉じたぶん股関節が詰まりやすく、いちばん下で腰が丸まりやすい組み合わせでもある。'],
+ 'low-wide':[4,'腰の負担は大きい','上半身が深く倒れ、腰の踏んばりが大きい。重い重さを扱う型なので、おなかを固めて腰を丸めないことが前提。']
+};
+function leanAt(b,st){const ob=S.bar,os=S.stance;S.bar=b;S.stance=st;const p=pose(1);S.bar=ob;S.stance=os;return Math.round(p.a*R2D);}
+function lumb(){
+  const g=document.getElementById('lGrid'); if(!g)return;
+  let h='<div></div><div class="h">ナロー</div><div class="h">ワイド</div>';
+  for(const b of ['high','low']){
+    h+=`<div class="r">${b==='high'?'ハイバー':'ローバー'}</div>`;
+    for(const st of ['narrow','wide']){
+      const [n,lv]=LUMB[b+'-'+st];
+      h+=`<div class="qc${S.bar===b&&S.stance===st?' on':''}" data-b="${b}" data-s="${st}"><div class="st" style="color:var(--glute)">${'★'.repeat(n)}${'☆'.repeat(4-n)}</div><div class="lv">${lv}<br>前傾 ${leanAt(b,st)}°</div></div>`;
+    }
+  }
+  g.innerHTML=h;
+  const q=LUMB[S.bar+'-'+S.stance];
+  document.getElementById('lNow').innerHTML=`<b>いまの組み合わせ（${S.bar==='high'?'ハイバー':'ローバー'}・${S.stance==='narrow'?'ナロー':'ワイド'}）</b>：${q[2]}`;
+}
+document.getElementById('lGrid').addEventListener('click',e=>{
+  const c=e.target.closest('.qc'); if(!c)return;
+  setSeg('bar',c.dataset.b); setSeg('stance',c.dataset.s); cards(); update();
+});
 function cards(){
   const c=(o)=>`<h3>${o.t}</h3><dl><dt>主に使う筋肉</dt><dd>${o.m}</dd><dt>やりやすい骨格・体</dt><dd>${o.b}</dd><dt>気をつけること</dt><dd>${o.c}</dd></dl>`;
   document.getElementById('cardBar').innerHTML=c(TXT[S.bar]);
@@ -354,7 +395,7 @@ function cards(){
   const [h,b]=combo();
   const fem={short:'太もも短め：どの組み合わせでも上半身を立てやすい。',mid:'標準：骨格を「太もも長め/短め」に変えると、上半身の倒れ方がどう変わるか見られる。',long:'太もも長め：お尻が後ろに大きく出て、上半身が倒れやすい。ローバー・ワイドの方が楽に感じやすい。',
     me:`わたし（太もも÷胴＝${ME.ratio?ME.ratio.toFixed(2):'–'}）：測った長さで動かしています。`}[S.femur];
-  quad();
+  quad(); lumb();
   document.getElementById('cardCombo').innerHTML=`<h3>この組み合わせ：${h}</h3><dl><dd>${b}</dd><dt>骨格の影響</dt><dd>${fem}</dd><dt>補足</dt><dd>ちがいは「どちらに寄るか」の程度の話で、どれも全身を使う。最終的には実際にやってみて、深さ・痛み・重さの扱いやすさで選ぶのが確実。</dd></dl>`;
 }
 
