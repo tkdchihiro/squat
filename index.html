@@ -43,6 +43,17 @@ svg{width:100%;height:auto;display:block}
 .res{margin-top:8px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14px}
 .res:empty{display:none}
 .res button{margin-top:6px}
+.quad{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+.quad h3{margin:0 0 4px;font-size:16px;color:var(--quad)}
+.qg{display:grid;grid-template-columns:70px 1fr 1fr;gap:6px;margin-top:8px;font-size:14px}
+.qg .h{font-size:12px;color:var(--sub);align-self:end;text-align:center}
+.qg .r{font-size:12px;color:var(--sub);align-self:center}
+.qc{border:1px solid var(--line);border-radius:8px;padding:6px 8px;text-align:center;cursor:pointer;background:var(--bg)}
+.qc.on{border:2px solid var(--quad);background:var(--card)}
+.qc .st{color:var(--quad);font-size:16px;letter-spacing:1px}
+.qc .lv{font-size:12px;color:var(--sub)}
+.quad ul{margin:8px 0 0;padding-left:1.2em;font-size:14px}
+.quad li{margin:4px 0}
 [hidden]{display:none!important}
 .filebtn{display:inline-block;font-size:15px;padding:10px 16px}
 .vidwrap{position:relative;max-width:520px;margin-top:10px}
@@ -86,6 +97,20 @@ svg{width:100%;height:auto;display:block}
   <div class="lb"><span style="color:var(--quad)">● 太もも前</span><div class="track"><div class="fill" id="bKnee" style="background:var(--quad)"></div></div><span id="tKnee"></span></div>
   <div class="lb"><span style="color:var(--add)">● 内もも</span><div class="track"><div class="fill" id="bAdd" style="background:var(--add)"></div></div><span id="tAdd"></span></div>
   <div class="note">上2本は、いちばん下でのバーと股関節・膝の横の距離（てこの長さ）から計算。距離が長いほどその関節まわりの筋肉の負担が大きい。内ももは足幅と深さからの目安。数字は相対値で、どの組み合わせでも全部の筋肉は使う。</div>
+</div>
+
+<div class="quad">
+  <h3>太もも前（四頭筋）への影響：担ぎ方 × 足幅</h3>
+  <div class="note">研究の傾向をもとにした目安。★が多いほど太もも前に寄る。マスを押すとその組み合わせに切り替わる。</div>
+  <div class="qg" id="qGrid"></div>
+  <div class="res" id="qNow"></div>
+  <ul>
+    <li><b>担ぎ方は少し効く</b>：ハイバーの方が膝が前に出て、膝を伸ばす力（太もも前の仕事）が大きくなる。ローバーはその分お尻・もも裏に回る。ただし筋肉の電気信号で比べると、太もも前の差は小さい。</li>
+    <li><b>足幅はほとんど効かない</b>：ナローでもワイドでも、太もも前の働きはほぼ同じという結果が多い。ワイドで増えるのは<b>お尻と内もも</b>。</li>
+    <li><b>「ワイドで内側（膝の上の内側）に効く」は根拠が弱い</b>：つま先の向きや足幅で、太もも前の内側・外側を狙い分けるのは難しい。</li>
+    <li><b>太もも前の真ん中の筋（大腿直筋）はスクワットでは育ちにくい</b>：股関節もまたぐ筋なので、しゃがむと上が縮み下が伸びて長さがあまり変わらないため。ここはレッグエクステンションなどで補う。</li>
+    <li><b>担ぎ方・足幅より効くもの</b>：膝をしっかり前に出す（すねを倒す）こと、かかとを少し上げる（台やかかとの高い靴）こと、ももが床と平行くらいまでしゃがむこと。なお、それより深くしても太もも前の伸びは大きくは変わらず、増えるのはお尻と内ももという結果がある。</li>
+  </ul>
 </div>
 
 <div class="cards">
@@ -297,6 +322,31 @@ function combo(){
    'low-wide':['最も「股関節」寄りのスクワット（パワーリフティング型）','お尻・もも裏・内ももを総動員し、いちばん重さを扱いやすい。すねは立ち、膝はあまり前に出ない。']
   }[k];
 }
+const QUAD={
+ 'high-narrow':[4,'いちばん太もも前寄り','膝が前に出て上半身は立つ。太もも前を狙うならこれ。足首が硬いとかかとが浮くので、かかとを少し上げると楽。'],
+ 'high-wide':[3,'太もも前はほぼそのまま','太もも前の働きはナローとあまり変わらず、お尻と内ももが上乗せされる。'],
+ 'low-narrow':[3,'太もも前はやや減る','前傾が深くなり、仕事がお尻・もも裏・腰へ回る。足首が硬い人はかえって深くしゃがめて、太もも前も使える。'],
+ 'low-wide':[2,'太もも前はいちばん少なめ','お尻・もも裏・内ももが主役。それでも太もも前は十分働くので「使わない」わけではない。']
+};
+function quad(){
+  const g=document.getElementById('qGrid'); if(!g)return;
+  let h='<div></div><div class="h">ナロー</div><div class="h">ワイド</div>';
+  for(const b of ['high','low']){
+    h+=`<div class="r">${b==='high'?'ハイバー':'ローバー'}</div>`;
+    for(const st of ['narrow','wide']){
+      const [n,lv]=QUAD[b+'-'+st];
+      h+=`<div class="qc${S.bar===b&&S.stance===st?' on':''}" data-b="${b}" data-s="${st}"><div class="st">${'★'.repeat(n)}${'☆'.repeat(4-n)}</div><div class="lv">${lv}</div></div>`;
+    }
+  }
+  g.innerHTML=h;
+  const q=QUAD[S.bar+'-'+S.stance];
+  document.getElementById('qNow').innerHTML=`<b>いまの組み合わせ（${S.bar==='high'?'ハイバー':'ローバー'}・${S.stance==='narrow'?'ナロー':'ワイド'}）</b>：${q[2]}`;
+}
+function setSeg(id,v){S[id]=v;for(const btn of document.querySelectorAll('#'+id+' button')) btn.classList.toggle('on',btn.dataset.v===v);}
+document.getElementById('qGrid').addEventListener('click',e=>{
+  const c=e.target.closest('.qc'); if(!c)return;
+  setSeg('bar',c.dataset.b); setSeg('stance',c.dataset.s); cards(); update();
+});
 function cards(){
   const c=(o)=>`<h3>${o.t}</h3><dl><dt>主に使う筋肉</dt><dd>${o.m}</dd><dt>やりやすい骨格・体</dt><dd>${o.b}</dd><dt>気をつけること</dt><dd>${o.c}</dd></dl>`;
   document.getElementById('cardBar').innerHTML=c(TXT[S.bar]);
@@ -304,6 +354,7 @@ function cards(){
   const [h,b]=combo();
   const fem={short:'太もも短め：どの組み合わせでも上半身を立てやすい。',mid:'標準：骨格を「太もも長め/短め」に変えると、上半身の倒れ方がどう変わるか見られる。',long:'太もも長め：お尻が後ろに大きく出て、上半身が倒れやすい。ローバー・ワイドの方が楽に感じやすい。',
     me:`わたし（太もも÷胴＝${ME.ratio?ME.ratio.toFixed(2):'–'}）：測った長さで動かしています。`}[S.femur];
+  quad();
   document.getElementById('cardCombo').innerHTML=`<h3>この組み合わせ：${h}</h3><dl><dd>${b}</dd><dt>骨格の影響</dt><dd>${fem}</dd><dt>補足</dt><dd>ちがいは「どちらに寄るか」の程度の話で、どれも全身を使う。最終的には実際にやってみて、深さ・痛み・重さの扱いやすさで選ぶのが確実。</dd></dl>`;
 }
 
